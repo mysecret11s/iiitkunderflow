@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Insights - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .metric-card { transition: transform 0.3s, box-shadow 0.3s; }
+        .metric-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    </style>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white" data-page="teacher-insights">
+    <main class=" pb-20 px-6 md:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-5xl font-bold mb-2">Teacher Insights & Analytics</h1>
+                <p class="text-gray-400">Comprehensive student engagement and learning metrics</p>
+            </div>
+
+            <!-- Dashboard Filters -->
+            <div class="flex gap-4 mb-8 flex-wrap">
+                <button class="px-6 py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded transition">This Semester</button>
+                <button class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded transition" id="filterMonth">This Month</button>
+                <button class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded transition" id="filterWeek">This Week</button>
+                <select class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white">
+                    <option>All Sections</option>
+                    <option>CSE - Section A</option>
+                    <option>ECE - Section B</option>
+                    <option>Mechanical</option>
+                </select>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="metric-card bg-gradient-to-br from-cyan-900/50 to-cyan-900/20 border border-cyan-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-300 text-sm font-semibold mb-2">Active Students</h3>
+                    <div class="text-4xl font-bold text-cyan-400">145</div>
+                    <p class="text-gray-500 text-sm mt-2">↑ 12% from last month</p>
+                </div>
+                <div class="metric-card bg-gradient-to-br from-purple-900/50 to-purple-900/20 border border-purple-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-300 text-sm font-semibold mb-2">Questions Asked</h3>
+                    <div class="text-4xl font-bold text-purple-400">236</div>
+                    <p class="text-gray-500 text-sm mt-2">Avg 1.6 per student</p>
+                </div>
+                <div class="metric-card bg-gradient-to-br from-green-900/50 to-green-900/20 border border-green-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-300 text-sm font-semibold mb-2">Avg Response Time</h3>
+                    <div class="text-4xl font-bold text-green-400">2.3h</div>
+                    <p class="text-gray-500 text-sm mt-2">↓ 40% improvement</p>
+                </div>
+                <div class="metric-card bg-gradient-to-br from-orange-900/50 to-orange-900/20 border border-orange-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-300 text-sm font-semibold mb-2">Resource Views</h3>
+                    <div class="text-4xl font-bold text-orange-400">1,240</div>
+                    <p class="text-gray-500 text-sm mt-2">Avg 8.5 per resource</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Student Engagement Chart -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Student Engagement Trend</h3>
+                    <canvas id="engagementChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Question Categories -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Questions by Category</h3>
+                    <canvas id="categoriesChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Class Participation -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Class Participation Rate</h3>
+                    <canvas id="participationChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Concept Mastery -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Concept Mastery Assessment</h3>
+                    <canvas id="masteryChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Student Performance Details -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4">Top Performing Students</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="border-b border-white/10">
+                            <tr>
+                                <th class="pb-3 text-gray-400">Student Name</th>
+                                <th class="pb-3 text-gray-400">Questions Asked</th>
+                                <th class="pb-3 text-gray-400">Answers Given</th>
+                                <th class="pb-3 text-gray-400">Resources Shared</th>
+                                <th class="pb-3 text-gray-400">Engagement Score</th>
+                                <th class="pb-3 text-gray-400">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="py-3">Sriman Srinivasan</td>
+                                <td class="py-3">28</td>
+                                <td class="py-3">46</td>
+                                <td class="py-3">12</td>
+                                <td class="py-3"><span class="text-green-400 font-bold">9.2/10</span></td>
+                                <td class="py-3"><span class="bg-green-900/50 text-green-300 px-2 py-1 rounded text-xs">Excellent</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="py-3">Priya Nair</td>
+                                <td class="py-3">22</td>
+                                <td class="py-3">38</td>
+                                <td class="py-3">8</td>
+                                <td class="py-3"><span class="text-green-400 font-bold">8.7/10</span></td>
+                                <td class="py-3"><span class="bg-green-900/50 text-green-300 px-2 py-1 rounded text-xs">Excellent</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="py-3">Rajesh Kumar</td>
+                                <td class="py-3">18</td>
+                                <td class="py-3">32</td>
+                                <td class="py-3">5</td>
+                                <td class="py-3"><span class="text-blue-400 font-bold">7.8/10</span></td>
+                                <td class="py-3"><span class="bg-blue-900/50 text-blue-300 px-2 py-1 rounded text-xs">Good</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="py-3">Arjun Verma</td>
+                                <td class="py-3">15</td>
+                                <td class="py-3">25</td>
+                                <td class="py-3">3</td>
+                                <td class="py-3"><span class="text-yellow-400 font-bold">6.5/10</span></td>
+                                <td class="py-3"><span class="bg-yellow-900/50 text-yellow-300 px-2 py-1 rounded text-xs">Average</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="py-3">Divya Singh</td>
+                                <td class="py-3">8</td>
+                                <td class="py-3">12</td>
+                                <td class="py-3">2</td>
+                                <td class="py-3"><span class="text-orange-400 font-bold">4.2/10</span></td>
+                                <td class="py-3"><span class="bg-orange-900/50 text-orange-300 px-2 py-1 rounded text-xs">Needs Support</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- At-Risk Students Alert -->
+            <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-6 mb-8">
+                <h3 class="font-bold text-lg text-red-400 mb-4">⚠️ Students Needing Support</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-red-900/10 rounded">
+                        <div>
+                            <h4 class="font-semibold">Vikram Desai</h4>
+                            <p class="text-gray-300 text-sm">Low engagement: 2 questions, hasn't accessed resources in 5 days</p>
+                        </div>
+                        <button class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-sm transition">Send Check-in</button>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-red-900/10 rounded">
+                        <div>
+                            <h4 class="font-semibold">Sophia Patel</h4>
+                            <p class="text-gray-300 text-sm">Concept gap identified: Struggling with pointers &amp; memory</p>
+                        </div>
+                        <button class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-sm transition">Recommend Resources</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Report -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                <h3 class="font-bold text-lg mb-4">Generate Reports</h3>
+                <div class="flex gap-4 flex-wrap">
+                    <button class="px-6 py-3 bg-cyan-600 hover:bg-cyan-700 rounded transition">📊 Class Performance Report</button>
+                    <button class="px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded transition">👥 Student Engagement Report</button>
+                    <button class="px-6 py-3 bg-green-600 hover:bg-green-700 rounded transition">📚 Resource Effectiveness</button>
+                    <button class="px-6 py-3 bg-orange-600 hover:bg-orange-700 rounded transition">⬇️ Download as PDF</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+

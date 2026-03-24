@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed | IIITKOverflow</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="feed">
+    <main class="max-w-6xl mx-auto px-6 grid grid-cols-12 gap-10">
+        <aside class="col-span-12 md:col-span-3 space-y-6">
+            <div class="p-6 bg-white/[0.03] border border-white/10 rounded-2xl">
+                <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Search & Sort</div>
+                <input id="feedSearch" type="text" placeholder="Search questions, tags..." class="w-full bg-white/5 border border-white/10 px-4 py-3 rounded-xl outline-none focus:border-cyan-500 text-sm">
+                <select id="feedSort" class="w-full mt-3 bg-white/5 border border-white/10 px-4 py-3 rounded-xl outline-none focus:border-cyan-500 text-sm">
+                    <option value="trending" class="bg-black">Trending</option>
+                    <option value="recent" class="bg-black">Recent</option>
+                    <option value="unanswered" class="bg-black">Unanswered</option>
+                </select>
+                <a href="my-doubts.html" class="block mt-4 text-xs uppercase tracking-widest text-gray-300 hover:text-cyan-300 transition" data-role="student">My Doubts</a>
+                <a href="faculty-gate.html" class="block mt-2 text-xs uppercase tracking-widest text-purple-300 hover:text-purple-200 transition" data-role="faculty">Moderation Queue</a>
+            </div>
+
+            <div class="p-6 bg-white/[0.03] border border-white/10 rounded-2xl">
+                <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Tags</div>
+                <div id="tagChips" class="flex flex-wrap gap-2"></div>
+            </div>
+        </aside>
+
+        <section class="col-span-12 md:col-span-6 space-y-6">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-3xl font-bold italic">Latest <span class="text-cyan-400">Questions</span></h2>
+                <a href="ask.html" class="bg-white text-black px-6 py-2 text-xs font-bold uppercase tracking-tighter">Ask Question</a>
+            </div>
+            <div id="feedList" class="space-y-4"></div>
+        </section>
+
+        <aside class="col-span-12 md:col-span-3 space-y-6">
+            <div class="p-6 bg-cyan-500 rounded-2xl text-black">
+                <h4 class="font-bold mb-2">Notice</h4>
+                <p class="text-sm font-medium">Slot booking and verification updates appear in Notifications.</p>
+            </div>
+            <div class="p-6 bg-white/[0.03] border border-white/10 rounded-2xl">
+                <h4 class="font-bold mb-2">Sorted Questions</h4>
+                <p class="text-xs text-gray-400">Use the sort dropdown to switch between trending, recent, and unanswered.</p>
+            </div>
+        </aside>
+    </main>
+
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

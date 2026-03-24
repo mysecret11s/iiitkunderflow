@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile (Faculty) | IIITKOverflow</title>
+  
+  <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="profileTeacher">
+  <main class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <h1 class="text-5xl font-black tracking-tighter">My Profile</h1>
+        <p class="text-gray-500 text-xs uppercase tracking-[0.3em] mt-2">Faculty</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="role-badge" class="text-[10px] bg-purple-950 text-purple-300 px-3 py-1 rounded-full font-bold uppercase tracking-widest">FACULTY</span>
+        <a href="faculty-gate.html" class="border border-white/20 px-5 py-2 text-xs uppercase hover:bg-white hover:text-black transition">Moderation</a>
+        <button id="editProfileBtn" class="bg-white text-black px-5 py-2 text-xs font-bold uppercase tracking-widest hover:bg-purple-400 transition">Edit Profile</button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section class="md:col-span-2 p-8 rounded-3xl border border-white/10 bg-white/[0.03]">
+        <div class="text-xs uppercase tracking-widest text-gray-500">Identity</div>
+        <div class="mt-4">
+          <div class="text-2xl font-bold" id="profileName">—</div>
+          <div class="text-gray-400 mt-1" id="profileEmail">—</div>
+          <div class="text-purple-400 mt-1 text-sm font-bold uppercase tracking-widest hidden" id="profileDeptYear">—</div>
+          <div class="text-gray-400 mt-1 text-sm hidden" id="profileEdu">—</div>
+          <div class="text-cyan-400 mt-1 text-sm hidden" id="profileScholar">—</div>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="resources.html" class="bg-white text-black px-5 py-2 text-xs font-bold uppercase tracking-widest">Verify Resources</a>
+          <a href="slots.html" class="border border-white/20 px-5 py-2 text-xs uppercase hover:bg-white hover:text-black transition">Manage Slots</a>
+          <a href="chat.html" class="border border-white/20 px-5 py-2 text-xs uppercase hover:bg-white hover:text-black transition">Chat</a>
+        </div>
+      </section>
+
+      <section class="p-8 rounded-3xl border border-white/10 bg-white/[0.03]">
+        <div class="text-xs uppercase tracking-widest text-gray-500">Queue Snapshot</div>
+        <div class="mt-5 space-y-3 text-sm">
+          <div class="flex justify-between"><span class="text-gray-400">Pending resources</span><span id="statPendingResources" class="font-bold">0</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Pending questions</span><span id="statPendingQuestions" class="font-bold">0</span></div>
+        </div>
+        <div class="mt-6 text-xs text-gray-500">
+          Verified materials become public automatically.
+        </div>
+      </section>
+    </div>
+
+    <!-- Contribution Heatmap -->
+    <div class="mt-8 p-8 rounded-[2.5rem] border border-white/10 bg-white/[0.02]">
+      <h2 class="text-sm font-black uppercase tracking-widest text-purple-400 mb-6">Annual Activity Grid</h2>
+      <div class="overflow-x-auto pb-4">
+        <div id="contributionHeatmap" class="flex gap-1 min-w-max">
+          <!-- JS will render 52 columns of 7 days here -->
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-end gap-2 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+        Less
+        <div class="w-3 h-3 rounded-sm bg-white/5 border border-white/10"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-900/40 border border-purple-800"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-700/60 border border-purple-500"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-400 border border-purple-300 shadow-[0_0_8px_rgba(168,85,247,0.5)]"></div>
+        More
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[200] hidden flex items-center justify-center p-6">
+      <div class="bg-gray-900 border border-white/10 w-full max-w-xl p-10 rounded-[2rem] max-h-[90vh] overflow-y-auto">
+          <div class="flex justify-between items-start mb-8">
+              <h2 class="text-2xl font-bold tracking-widest uppercase text-purple-400">Edit Profile</h2>
+              <button type="button" id="closeEditModal" class="text-gray-500 hover:text-white text-3xl font-light">&times;</button>
+          </div>
+          
+          <form id="editProfileForm" class="space-y-6">
+              <div>
+                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Full Name</label>
+                  <input type="text" name="name" id="editName" required class="w-full bg-black border border-white/10 p-4 rounded-xl outline-none focus:border-purple-500 transition text-white">
+              </div>
+
+              <div>
+                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Department</label>
+                  <select name="department" id="editDept" class="w-full bg-black border border-white/10 p-4 rounded-xl outline-none focus:border-purple-500 appearance-none text-white">
+                      <option value="CSE">CSE</option>
+                      <option value="ECE">ECE</option>
+                      <option value="MECH">MECH</option>
+                  </select>
+              </div>
+              
+              <div>
+                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Educational Qualification</label>
+                  <input type="text" name="educationalQualification" id="editEdu" placeholder="e.g. Ph.D. in Computer Science" class="w-full bg-black border border-white/10 p-4 rounded-xl outline-none focus:border-purple-500 transition text-white">
+              </div>
+
+              <div>
+                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Google Scholar ID</label>
+                  <input type="text" name="googleScholarId" id="editScholar" placeholder="e.g. jw_xxKMAAAAJ" class="w-full bg-black border border-white/10 p-4 rounded-xl outline-none focus:border-purple-500 transition text-white">
+              </div>
+
+              <button type="submit" id="saveProfileBtn" class="w-full bg-purple-600 text-white px-8 py-4 font-black uppercase tracking-[0.2em] text-xs rounded-xl hover:bg-white hover:text-black transition mt-4">
+                  Save Changes
+              </button>
+          </form>
+      </div>
+  </div>
+
+  
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

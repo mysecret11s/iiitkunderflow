@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tutoring - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .time-slot { cursor: pointer; }
+    </style>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white" data-page="tutoring">
+    <main class=" pb-20 px-6 md:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-5xl font-bold mb-2">Smart Tutoring Sessions</h1>
+                <p class="text-gray-400">One-on-one and group sessions with expert tutors and peer leaders</p>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4">Find Your Tutor</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <input type="text" placeholder="Search subject or name..." id="tutorSearch" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white">
+                    <select id="filterSubject" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white">
+                        <option value="">All Subjects</option>
+                        <option value="dsa">Data Structures & Algorithms</option>
+                        <option value="db">Database Systems</option>
+                        <option value="os">Operating Systems</option>
+                        <option value="cn">Computer Networks</option>
+                        <option value="web">Web Development</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="math">Mathematics</option>
+                        <option value="physics">Physics</option>
+                    </select>
+                    <select id="filterType" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white">
+                        <option value="">All Types</option>
+                        <option value="faculty">Faculty Member</option>
+                        <option value="peer">Peer Leader</option>
+                        <option value="phd">PhD Scholar</option>
+                    </select>
+                    <select id="filterRate" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white">
+                        <option value="">All Rates</option>
+                        <option value="free">Free</option>
+                        <option value="paid">Paid</option>
+                        <option value="points">Points</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tutors Grid -->
+            <div id="tutorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Tutor 1: Faculty -->
+                <div class="tutor-card bg-gradient-to-br from-purple-900/30 to-purple-900/10 border border-purple-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center text-4xl">👨‍🏫</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Dr. Chandramohan</h3>
+                                <p class="text-purple-400 text-sm">Faculty - Database Systems</p>
+                            </div>
+                            <span class="bg-purple-900/50 text-purple-300 px-2 py-1 rounded text-xs font-bold">Expert</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-400 text-sm">(48 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Specializing in distributed databases, query optimization, and data modeling. Over 15+ years of teaching experience.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> DB Design, SQL, NoSQL, ACID</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> One-on-one, in-person or online</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> Free (Faculty)</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Tutor 2: PhD Scholar -->
+                <div class="tutor-card bg-gradient-to-br from-blue-900/30 to-blue-900/10 border border-blue-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center text-4xl">👨‍🔬</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Sriman Srinivasan</h3>
+                                <p class="text-blue-400 text-sm">PhD Scholar - AI/ML</p>
+                            </div>
+                            <span class="bg-blue-900/50 text-blue-300 px-2 py-1 rounded text-xs font-bold">Verified</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★☆</span>
+                            <span class="text-gray-400 text-sm">(36 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Deep learning, neural networks, computer vision. Current research on efficient AI models.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> ML, DL, Computer Vision</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> Groups (2-4), online only</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> 100 points/session or ₹200</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Tutor 3: Peer Leader -->
+                <div class="tutor-card bg-gradient-to-br from-green-900/30 to-green-900/10 border border-green-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-green-600 to-teal-600 flex items-center justify-center text-4xl">👩‍💼</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Priya Nair</h3>
+                                <p class="text-green-400 text-sm">Peer Leader - Data Structures</p>
+                            </div>
+                            <span class="bg-green-900/50 text-green-300 px-2 py-1 rounded text-xs font-bold">Top Performer</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-400 text-sm">(24 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Recent CS topper! Excellent at breaking down complex DSA concepts. Very patient and relatable.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> DSA, Coding, Interviews</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> Groups (3-5), online/hybrid</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> FREE (Campus Leader)</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-green-600 hover:bg-green-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Tutor 4 -->
+                <div class="tutor-card bg-gradient-to-br from-orange-900/30 to-orange-900/10 border border-orange-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-orange-600 to-red-600 flex items-center justify-center text-4xl">👩‍🏫</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Dr. Anjali Sharma</h3>
+                                <p class="text-orange-400 text-sm">Faculty - Web Development</p>
+                            </div>
+                            <span class="bg-orange-900/50 text-orange-300 px-2 py-1 rounded text-xs font-bold">Expert</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-400 text-sm">(42 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Full-stack development, modern frameworks, best practices. Industry experience of 10+ years.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> MERN, React, Node.js, DevOps</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> One-on-one, in-person/online</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> Free (Faculty)</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-orange-600 hover:bg-orange-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Tutor 5 -->
+                <div class="tutor-card bg-gradient-to-br from-red-900/30 to-red-900/10 border border-red-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-red-600 to-pink-600 flex items-center justify-center text-4xl">👨‍💻</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Rajesh Kumar</h3>
+                                <p class="text-red-400 text-sm">Peer Tutor - OS & Systems</p>
+                            </div>
+                            <span class="bg-red-900/50 text-red-300 px-2 py-1 rounded text-xs font-bold">Verified</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★☆</span>
+                            <span class="text-gray-400 text-sm">(31 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Operating systems, system design, Linux. Great at system-level programming concepts.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> OS, Systems Design, C++</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> Groups (2-3), online</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> 80 points/session</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-red-600 hover:bg-red-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Tutor 6 -->
+                <div class="tutor-card bg-gradient-to-br from-indigo-900/30 to-indigo-900/10 border border-indigo-500/30 rounded-lg overflow-hidden">
+                    <div class="h-24 bg-gradient-to-r from-indigo-600 to-purple-600 flex items-center justify-center text-4xl">👩‍💻</div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Divya Singh</h3>
+                                <p class="text-indigo-400 text-sm">Peer Tutor - Interview Prep</p>
+                            </div>
+                            <span class="bg-indigo-900/50 text-indigo-300 px-2 py-1 rounded text-xs font-bold">New</span>
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-400 text-sm">(18 reviews)</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Specialized in placement interview prep. Recently placed in top tech companies.</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm text-gray-400"><b>Expertise:</b> Interview Prep, DSA, Design</p>
+                            <p class="text-sm text-gray-400"><b>Format:</b> One-on-one, online</p>
+                            <p class="text-sm text-cyan-400"><b>Rate:</b> 120 points/session</p>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded transition">Book Session</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Booking Modal (appears when Book Session clicked) -->
+            <div id="bookingModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+                <div class="bg-gray-900 rounded-lg p-8 max-w-2xl w-full border border-white/10 max-h-96 overflow-y-auto">
+                    <h2 class="text-2xl font-bold mb-6">Book Tutoring Session</h2>
+                    
+                    <form id="bookingForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Subject/Topic</label>
+                            <input type="text" placeholder="e.g., Binary Search Trees, Database Normalization" class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Preferred Date</label>
+                            <input type="date" class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Available Time Slots</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">9:00 AM</div>
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">10:00 AM</div>
+                                <div class="time-slot booked border border-white/20 rounded p-2 text-center text-sm opacity-50">11:00 AM</div>
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">12:00 PM</div>
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">2:00 PM</div>
+                                <div class="time-slot booked border border-white/20 rounded p-2 text-center text-sm opacity-50">3:00 PM</div>
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">4:00 PM</div>
+                                <div class="time-slot available border border-white/20 rounded p-2 text-center text-sm">5:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Session Type</label>
+                            <select class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white" required>
+                                <option value="">Select type</option>
+                                <option value="conceptual">Conceptual Clarification (30 min)</option>
+                                <option value="intensive">Intensive Problem Solving (60 min)</option>
+                                <option value="interview">Interview Prep (90 min)</option>
+                                <option value="project">Project/Assignment Help (120 min)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Additional Notes</label>
+                            <textarea placeholder="What specific help do you need?" class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white h-20"></textarea>
+                        </div>
+
+                        <div class="bg-blue-900/20 border border-blue-500/30 rounded p-4 mb-4">
+                            <p class="text-sm text-blue-300"><b>✓ Your 500 points are sufficient</b> for this session</p>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button type="button" id="closeBookingModal" class="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition">Cancel</button>
+                            <button type="submit" class="flex-1 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 rounded transition font-bold">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 bg-gray-900 border border-white/10 rounded-lg p-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400 mb-2">1,240+</div>
+                    <p class="text-gray-400">Sessions Completed</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-purple-400 mb-2">4.8/5.0</div>
+                    <p class="text-gray-400">Average Rating</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-400 mb-2">95%</div>
+                    <p class="text-gray-400">Student Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+

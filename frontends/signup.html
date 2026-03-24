@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen p-6" data-page="signup">
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-500/10 blur-[120px] rounded-full"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 blur-[120px] rounded-full"></div>
+
+    <div class="glass w-full max-w-md p-10 rounded-[2rem] relative z-10">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold tracking-tighter uppercase italic">Create <span class="text-cyan-400">Identity</span></h1>
+            <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest">IIITDMK Connect Network</p>
+        </div>
+
+        <form id="signupForm" class="space-y-6">
+            <div class="grid grid-cols-2 gap-4 p-1 bg-white/5 rounded-xl border border-white/10">
+                <label class="cursor-pointer">
+                    <input type="radio" name="role" value="student" class="hidden peer" checked>
+                    <div class="text-center py-2 rounded-lg peer-checked:bg-cyan-500 peer-checked:text-black text-[10px] font-bold uppercase transition">Student</div>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="role" value="faculty" class="hidden peer">
+                    <div class="text-center py-2 rounded-lg peer-checked:bg-cyan-500 peer-checked:text-black text-[10px] font-bold uppercase transition">Faculty</div>
+                </label>
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-2 ml-1">Full Name</label>
+                <input name="name" type="text" placeholder="e.g. Sriman Srinivasan" autocomplete="name" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none transition text-sm">
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-2 ml-1">Institute Email</label>
+                <input name="email" type="email" placeholder="rollno@iiitk.ac.in" autocomplete="email" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none transition text-sm">
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-2 ml-1">Password</label>
+                <input name="password" type="password" placeholder="••••••••" autocomplete="new-password" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none transition text-sm">
+            </div>
+
+            <p id="signupError" class="text-xs text-red-400 font-bold"></p>
+
+            <button type="submit" class="w-full bg-white text-black font-black py-4 rounded-xl uppercase tracking-widest text-xs hover:bg-cyan-400 transition transform active:scale-95">
+                Initialize Account
+            </button>
+        </form>
+
+        <p class="text-center mt-8 text-xs text-gray-500 uppercase tracking-tighter">
+            Already registered? <a href="login.html" class="text-cyan-400 font-bold hover:underline">Log in</a>
+        </p>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

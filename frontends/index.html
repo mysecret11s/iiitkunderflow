@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIITK OVERFLOW | The Nexus</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { scroll-behavior: smooth; }
+        .hero-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0.42; filter: saturate(0.35) contrast(1.05) sepia(0.12); }
+        .reveal { transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); opacity: 0; transform: translateY(36px); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="index">
+
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpbmZqbmx4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxZUEHcyY0/giphy.gif" class="hero-bg">
+
+    <section class="h-screen flex flex-col justify-center px-8 md:px-24">
+        <h1 class="text-[12vw] font-extrabold leading-[0.85] tracking-tighter uppercase mb-6">
+            IIITK<br><span class="text-cyan-400">OVERFLOW</span>
+        </h1>
+        <p class="max-w-xl text-gray-400 text-lg md:text-xl font-light mb-10">
+            More than a forum. A high-performance academic engine for the students and faculty of IIITDM Kurnool.
+        </p>
+        <div class="flex gap-6">
+            <a href="feed.html" class="bg-cyan-500 text-black px-10 py-5 font-black text-xs uppercase tracking-widest hover:scale-105 transition">Launch Platform</a>
+            <div class="animate-bounce mt-auto text-cyan-400 text-sm font-bold uppercase tracking-widest self-center">Scroll to explore ↓</div>
+        </div>
+    </section>
+
+    <section class="min-h-screen flex items-center px-8 md:px-24 bg-black/60 backdrop-blur-sm border-y border-white/5 py-20">
+        <div class="reveal">
+            <h2 class="text-stroke text-7xl md:text-9xl font-bold uppercase leading-none">THE<br>PURPOSE</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
+                <p class="text-xl text-gray-300 leading-relaxed">
+                    IIITK_Overflow was born from a simple observation: <span class="text-white font-bold italic">Information is scattered.</span> <br><br>
+                    From WhatsApp groups to scattered emails, academic resources get lost. We created a centralized nexus where every doubt has an answer and every answer is verified by experts.
+                </p>
+                <div class="space-y-6">
+                    <div class="border-l-4 border-cyan-500 pl-6">
+                        <h4 class="font-bold text-xl uppercase italic">Centralized Intelligence</h4>
+                        <p class="text-gray-500 text-sm">Every resource, lab manual, and PYQ in one high-speed vault.</p>
+                    </div>
+                    <div class="border-l-4 border-cyan-500 pl-6">
+                        <h4 class="font-bold text-xl uppercase italic">Faculty Bridge</h4>
+                        <p class="text-gray-500 text-sm">Direct, structured interaction with professors without the noise of social media.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen py-24 px-8 md:px-24 bg-black">
+        <div class="reveal">
+            <h2 class="text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-20 text-center">WHY <span class="text-cyan-400">JOIN?</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-1 px-1 bg-white/5 border border-white/5">
+                <div class="bg-black p-12 hover:bg-neutral-900 transition duration-500 border-r border-white/5">
+                    <span class="text-cyan-500 font-mono">01/</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-4 uppercase">Slot Booking</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Book personalized doubt sessions with faculty using our ACID-compliant calendar system. No more waiting outside cabins.</p>
+                </div>
+                <div class="bg-black p-12 hover:bg-neutral-900 transition duration-500 border-r border-white/5">
+                    <span class="text-cyan-500 font-mono">02/</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-4 uppercase">Verified Vault</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Access resources uploaded by peers but strictly vetted by faculty. 100% academic integrity, 0% misinformation.</p>
+                </div>
+                <div class="bg-black p-12 hover:bg-neutral-900 transition duration-500">
+                    <span class="text-cyan-500 font-mono">03/</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-4 uppercase">Scholar Showcase</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Read concept blogs and research breakthroughs from PhD scholars on campus. Expand your horizon beyond the syllabus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-screen flex flex-col items-center justify-center text-center px-8">
+        <div class="reveal">
+            <h2 class="text-6xl md:text-9xl font-black italic tracking-tighter mb-8 uppercase">READY TO<br><span class="text-cyan-400">FLOW?</span></h2>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="signup.html" class="bg-white text-black px-16 py-6 font-black text-sm uppercase tracking-widest hover:bg-cyan-500 transition">Create Account</a>
+                <a href="login.html" class="border border-white/20 px-16 py-6 font-black text-sm uppercase tracking-widest hover:bg-white hover:text-black transition">Log In</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-8 border-t border-white/5 text-center text-gray-600 text-[10px] uppercase tracking-[0.5em]">
+        IIITDM Kurnool Internal Network • Est 2026
+    </footer>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discussion Forum - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="forum">
+    <main class=" pb-20 px-6 md:px-16">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12 flex justify-between items-center">
+                <div>
+                    <h1 class="text-5xl font-bold mb-2">Discussion Forum</h1>
+                    <p class="text-gray-400">Collaborative learning through structured discussions and peer support</p>
+                </div>
+                <button id="newThreadBtn" class="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-black font-bold rounded-lg transition">+ New Discussion</button>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <input type="text" placeholder="Search discussions..." id="feedSearch" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none">
+                    <select id="feedSort" class="px-4 py-2 bg-gray-800 border border-white/20 rounded text-white col-span-1 md:col-span-1">
+                        <option value="recent">Most Recent</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="unanswered">Unanswered</option>
+                        <option value="trending">Trending</option>
+                    </select>
+                    <div id="tagChips" class="col-span-1 md:col-span-2 flex flex-wrap gap-2 items-center">
+                        <!-- Tag chips will be injected here -->
+                    </div>
+                </div>
+                
+                <!-- Play Option -->
+                <div class="border-t border-white/10 pt-4 mt-2 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-cyan-400 font-bold uppercase tracking-widest text-xs">Video Lectures</h3>
+                        <p class="text-gray-500 text-[10px] mt-1">Watch concept videos uploaded by faculty (e.g. OS, DBMS)</p>
+                    </div>
+                    <a href="play.html">
+                        <span class="text-lg">▶Play</span>  
+                    </a>
+                </div>
+            </div>
+
+            <!-- Discussion Threads -->
+            <div id="feedList" class="space-y-4">
+                <!-- Posts will be dynamically loaded here by app.js -->
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-8">
+                <button class="px-8 py-3 border border-cyan-500/50 text-cyan-400 hover:bg-cyan-900/20 rounded-lg transition font-semibold">Load More Discussions</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Thread Modal -->
+    <div id="threadModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-lg p-8 max-w-2xl w-full border border-white/10 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-6">Start New Discussion</h2>
+            
+            <form id="threadForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Title *</label>
+                    <input type="text" name="title" placeholder="Be specific and concise" class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Description *</label>
+                    <textarea name="content" placeholder="Provide context and details..." class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white h-24 focus:border-cyan-500 outline-none" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tags (optional)</label>
+                        <input type="text" name="tags" placeholder="e.g., DSA, Interview" class="w-full px-4 py-2 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-4">
+                    <button type="button" id="closeThreadModal" class="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition">Cancel</button>
+                    <button type="submit" class="flex-1 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 rounded transition font-bold">Post Discussion</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

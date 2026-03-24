@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask | IIITKOverflow</title>
+    
+    <link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white  px-6" data-page="ask">
+    <div class="max-w-3xl mx-auto">
+        <h2 class="text-5xl font-bold italic mb-10 tracking-tighter text-cyan-400">PUBLISH_DOUBT</h2>
+        
+        <form id="askForm" class="space-y-8 bg-neutral-900/50 p-10 rounded-3xl border border-white/10">
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-gray-500 mb-2">Doubt Headline</label>
+                <input name="title" type="text" required placeholder="Be specific, e.g. 'How do I resolve 404 in Prisma?'" class="w-full bg-transparent border-b-2 border-white/20 py-4 text-2xl font-bold outline-none focus:border-cyan-500 transition">
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-gray-500 mb-2">Description</label>
+                <textarea name="body" rows="5" required placeholder="Explain the context of your problem..." class="w-full bg-white/5 border border-white/10 p-6 rounded-2xl outline-none focus:border-cyan-500 text-gray-300"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-gray-500 mb-2">Attach Image (Optional)</label>
+                <div class="relative flex items-center gap-3">
+                    <input name="image" type="file" id="askFileInput" accept="image/*" class="file-input-sr-only">
+                    <label for="askFileInput" class="cursor-pointer bg-white/5 border border-white/10 px-5 py-3 rounded-xl text-xs font-bold text-cyan-400 uppercase tracking-wide hover:bg-white/10 transition select-none">📎 Choose File</label>
+                    <span id="askFileLabel" class="text-xs text-gray-500">No file chosen</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-gray-500 mb-2">Tags (comma separated)</label>
+                <input name="tags" type="text" placeholder="C++, DSA, Backend" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-cyan-400">
+            </div>
+
+            <div class="flex gap-4">
+                <button type="submit" class="flex-1 bg-white text-black font-black py-4 rounded-xl uppercase tracking-widest text-xs">Post Discussion</button>
+                <a href="feed.html" class="px-8 border border-white/20 text-gray-400 py-4 rounded-xl uppercase text-xs hover:bg-red-500/10 hover:text-red-500 hover:border-red-500 transition text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+

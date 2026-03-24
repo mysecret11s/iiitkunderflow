@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Resources - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="resourcesUpload">
+    <main class=" pb-20 px-6 md:px-16">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-5xl font-bold mb-2">Share Your Resources</h1>
+                <p class="text-gray-400">Help your peers by contributing quality study materials, notes, and assignments</p>
+            </div>
+
+            <!-- Upload Form -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-8 mb-8">
+                <form id="resourceForm" class="space-y-6">
+                    <!-- Step Indicator -->
+                    <div class="flex justify-between mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-cyan-500 text-black flex items-center justify-center font-bold text-sm">1</div>
+                            <p class="ml-3 text-sm"><b>Resource Details</b></p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-sm">2</div>
+                            <p class="ml-3 text-sm text-gray-400">Upload File</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-sm">3</div>
+                            <p class="ml-3 text-sm text-gray-400">Review & Submit</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Resource Title *</label>
+                        <input type="text" name="title" placeholder="e.g., Database Normalization - Complete Guide" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Description *</label>
+                        <textarea name="description" placeholder="Describe what this resource covers, who it's for, and what value it provides..." class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white h-24 focus:border-cyan-500 outline-none transition" required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Subject/Course *</label>
+                            <select name="subject" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition" required>
+                                <option value="">Select Subject</option>
+                                <option value="cs2001">CS2001 - Data Structures</option>
+                                <option value="cs2002">CS2002 - Database Systems</option>
+                                <option value="cs2003">CS2003 - Operating Systems</option>
+                                <option value="cs2004">CS2004 - Computer Networks</option>
+                                <option value="cs2005">CS2005 - Design Patterns</option>
+                                <option value="cs3001">CS3001 - Machine Learning</option>
+                                <option value="cs3002">CS3002 - Web Development</option>
+                                <option value="math101">MATH101 - Discrete Mathematics</option>
+                                <option value="phys101">PHYS101 - Physics-I</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Resource Type *</label>
+                            <select name="category" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition" required>
+                                <option value="">Select Type</option>
+                                <option value="notes">Lecture Notes</option>
+                                <option value="assignment">Assignment Solutions</option>
+                                <option value="pyq">Previous Year Questions</option>
+                                <option value="tutorial">Tutorials / How-To</option>
+                                <option value="code">Code Examples</option>
+                                <option value="cheatsheet">Cheat Sheets</option>
+                                <option value="paper">Research Papers</option>
+                                <option value="book">Book Chapter</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Assign Teacher for Approval *</label>
+                            <select id="teacherSelect" name="teacherId" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition" required>
+                                <option value="">Loading faculty...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Difficulty Level</label>
+                            <select class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Access Level</label>
+                            <select class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition">
+                                <option value="public" selected>Public (Everyone)</option>
+                                <option value="students">Students Only</option>
+                                <option value="faculty">Faculty Only</option>
+                                <option value="private">Private (Share Link)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tags (Optional)</label>
+                        <input type="text" placeholder="e.g., normalization, schema-design, relationships (comma-separated)" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition">
+                    </div>
+
+                    <!-- File Upload -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-3">Upload File *</label>
+                        <div class="border-2 border-dashed border-cyan-500/50 rounded-lg p-8 text-center bg-cyan-900/10 hover:bg-cyan-900/20 transition cursor-pointer" id="dropZone">
+                            <div class="text-4xl mb-3">📁</div>
+                            <p class="text-gray-300 mb-2">Drag and drop your file here, or click to browse</p>
+                            <p class="text-gray-500 text-sm">Supported: PDF, DOCX, PPT, images, ZIP (max 50MB)</p>
+                            <input type="file" name="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.zip">
+                        </div>
+                        <div id="fileInfo" class="mt-3 hidden">
+                            <p class="text-green-400 text-sm">✓ File selected: <span id="fileName"></span></p>
+                        </div>
+                    </div>
+
+                    <!-- Quality Checklist -->
+                    <div class="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6">
+                        <h4 class="font-semibold mb-4 text-blue-300">Quality Checklist</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4" required>
+                                <span class="text-sm">✓ Content is original or properly attributed</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4" required>
+                                <span class="text-sm">✓ No confidential or plagiarized material</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4" required>
+                                <span class="text-sm">✓ Content is relevant and well-organized</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4" required>
+                                <span class="text-sm">✓ File is properly formatted and readable</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Source Attribution -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Source Attribution (Optional)</label>
+                        <input type="text" placeholder="e.g., Based on Silberschatz & Korth's Database System Concepts" class="w-full px-4 py-3 bg-gray-800 border border-white/20 rounded text-white focus:border-cyan-500 outline-none transition">
+                    </div>
+
+                    <!-- Verification Notice -->
+                    <div class="bg-purple-900/20 border border-purple-500/30 rounded-lg p-6">
+                        <h4 class="font-semibold mb-3 text-purple-300">📋 Verification Process</h4>
+                        <p class="text-gray-300 text-sm mb-3">Your resource will be reviewed by our faculty verification team within 24-48 hours. We check for:</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li>✓ Content accuracy and quality</li>
+                            <li>✓ Academic integrity (plagiarism check)</li>
+                            <li>✓ Proper attribution and citations</li>
+                            <li>✓ Relevance to curriculum</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <button type="reset" class="flex-1 px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded transition font-semibold">Clear Form</button>
+                        <button type="submit" class="flex-1 px-6 py-3 bg-cyan-600 hover:bg-cyan-700 rounded transition font-semibold">Submit for Review</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Resources -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-6">Your Uploaded Resources</h2>
+                
+                <div class="bg-gray-900 border border-white/10 rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="border-b border-white/10">
+                            <tr class="text-left text-sm">
+                                <th class="p-4 font-semibold">Title</th>
+                                <th class="p-4 font-semibold">Status</th>
+                                <th class="p-4 font-semibold">Views</th>
+                                <th class="p-4 font-semibold">Rating</th>
+                                <th class="p-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="p-4">
+                                    <div>
+                                        <p class="font-semibold">Operating Systems: Memory Management</p>
+                                        <p class="text-gray-500 text-sm">Uploaded 2 weeks ago</p>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="bg-green-900/50 text-green-300 px-3 py-1 rounded text-xs font-bold">✓ Verified</span>
+                                </td>
+                                <td class="p-4">
+                                    <p class="font-semibold">342</p>
+                                </td>
+                                <td class="p-4">
+                                    <span class="text-yellow-400">★★★★☆</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex gap-2">
+                                        <button class="text-cyan-400 hover:text-cyan-300 text-sm">Edit</button>
+                                        <button class="text-gray-400 hover:text-gray-300 text-sm">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="p-4">
+                                    <div>
+                                        <p class="font-semibold">Database Normalization with Examples</p>
+                                        <p class="text-gray-500 text-sm">Uploaded 1 week ago</p>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded text-xs font-bold">⏳ Pending</span>
+                                </td>
+                                <td class="p-4">
+                                    <p class="font-semibold">58</p>
+                                </td>
+                                <td class="p-4">
+                                    <span class="text-gray-400">-</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex gap-2">
+                                        <button class="text-cyan-400 hover:text-cyan-300 text-sm">Edit</button>
+                                        <button class="text-gray-400 hover:text-gray-300 text-sm">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Benefits Box -->
+            <div class="bg-gradient-to-r from-cyan-900/30 to-purple-900/30 border border-white/10 rounded-lg p-6">
+                <h3 class="font-bold text-lg mb-4">🎁 Benefits of Sharing Resources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <p class="font-semibold text-cyan-400 mb-2">📊 Earn Points</p>
+                        <p class="text-gray-400 text-sm">+50pts per verified resource. Top contributors get badges!</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-purple-400 mb-2">👥 Help Peers</p>
+                        <p class="text-gray-400 text-sm">Make a real impact in your student community.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-green-400 mb-2">🏆 Build Reputation</p>
+                        <p class="text-gray-400 text-sm">Get recognized for quality contributions and expertise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    
+    
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

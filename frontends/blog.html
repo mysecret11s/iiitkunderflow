@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs | IIITKOverflow</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="blog">
+    <main class="max-w-6xl mx-auto px-6 md:px-16 pb-20">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+                <h1 class="text-6xl font-black tracking-tighter uppercase">Blogs <span class="text-cyan-400">&</span> Showcase</h1>
+                <p class="text-gray-500 text-xs uppercase tracking-[0.3em] mt-2">Students • Faculty • PhD scholar highlights</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
+                <input id="blogSearch" placeholder="Search blogs..." class="w-full md:w-80 bg-white/5 border border-white/10 px-5 py-3 rounded-2xl outline-none focus:border-cyan-500 text-sm" />
+                <select id="blogFilter" class="bg-white/5 border border-white/10 px-4 py-3 rounded-2xl outline-none focus:border-cyan-500 text-sm">
+                    <option value="all" class="bg-black">All</option>
+                    <option value="student" class="bg-black">Student</option>
+                    <option value="faculty" class="bg-black">Faculty</option>
+                    <option value="phd" class="bg-black">PhD</option>
+                </select>
+                <a href="write-blog.html" class="bg-white text-black px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest whitespace-nowrap text-center">Write</a>
+            </div>
+        </div>
+
+        <div id="blogList" class="mt-10 space-y-4"></div>
+    </main>
+
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

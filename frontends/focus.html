@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Room — IIITK Overflow</title>
+  <meta name="description" content="Zen Focus Room. Pomodoro timer with lofi beats.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Custom styles for Focus Room */
+    .focus-bg {
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .timer-ring {
+      transition: stroke-dashoffset 1s linear;
+    }
+  </style>
+</head>
+<body data-page="focus" class="min-h-screen focus-bg overflow-hidden text-white">
+
+  <main class="max-w-4xl mx-auto px-4 py-8 pt-32 h-screen flex flex-col items-center justify-center relative z-10">
+    
+    <div class="text-center mb-12">
+      <h1 class="text-5xl md:text-7xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">Zen Room</h1>
+      <p class="text-cyan-200 mt-2 font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span id="activeFocusers">12</span> students focusing right now
+      </p>
+    </div>
+
+    <!-- Timer UI -->
+    <div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center group">
+      <!-- Background SVG -->
+      <svg class="absolute inset-0 w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+        <circle id="timerCircle" class="timer-ring drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]" cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="4" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#c084fc" />
+          </linearGradient>
+        </defs>
+      </svg>
+      
+      <!-- Time Display -->
+      <div class="text-center z-10 transition-transform duration-300 group-hover:scale-110">
+        <div id="timeDisplay" class="text-6xl md:text-8xl font-black tracking-tighter" style="font-variant-numeric: tabular-nums;">25:00</div>
+        <div class="text-purple-300 text-xs uppercase tracking-[0.3em] font-bold mt-2">Pomodoro Session</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="mt-12 flex items-center gap-6">
+      <button id="toggleLofiBtn" class="w-14 h-14 rounded-full border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10 hover:border-cyan-500/50 transition">
+        🎵
+      </button>
+      <button id="startTimerBtn" class="bg-gradient-to-r from-cyan-500 to-purple-500 text-black px-12 py-4 rounded-full font-black text-sm md:text-base uppercase tracking-widest hover:scale-105 transition shadow-[0_0_30px_rgba(168,85,247,0.4)]">
+        Start Focus
+      </button>
+      <button id="resetTimerBtn" class="w-14 h-14 rounded-full border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10 hover:border-red-500/50 transition opacity-50 hover:opacity-100">
+        ↻
+      </button>
+    </div>
+
+    <div class="absolute bottom-8 text-center w-full">
+      <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Complete 25 minutes to earn 50 XP</p>
+    </div>
+
+    <!-- Hidden YouTube iframe for lofi -->
+    <div id="lofiPlayer" class="hidden"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

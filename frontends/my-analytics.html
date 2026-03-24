@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Analytics - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white" data-page="analytics">
+    <main class=" pb-20 px-6 md:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-5xl font-bold mb-2">My Learning Analytics</h1>
+                <p class="text-gray-400">Track your academic progress, identify knowledge gaps, and optimize your learning</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+                <div class="bg-gradient-to-br from-cyan-900/50 to-cyan-900/20 border border-cyan-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-400 text-sm mb-2">Questions Answered</h3>
+                    <div class="text-3xl font-bold text-cyan-400">87</div>
+                    <p class="text-gray-500 text-xs mt-2">+12 this week</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-900/50 to-purple-900/20 border border-purple-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-400 text-sm mb-2">Study Hours</h3>
+                    <div class="text-3xl font-bold text-purple-400">156.5</div>
+                    <p class="text-gray-500 text-xs mt-2">+8.5 this week</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-900/50 to-green-900/20 border border-green-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-400 text-sm mb-2">Concepts Mastered</h3>
+                    <div class="text-3xl font-bold text-green-400">34</div>
+                    <p class="text-gray-500 text-xs mt-2">+2 this week</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-900/50 to-orange-900/20 border border-orange-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-400 text-sm mb-2">Current Streak</h3>
+                    <div class="text-3xl font-bold text-orange-400">12</div>
+                    <p class="text-gray-500 text-xs mt-2">days of learning</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-900/50 to-red-900/20 border border-red-500/30 rounded-lg p-6">
+                    <h3 class="text-gray-400 text-sm mb-2">Accuracy Rate</h3>
+                    <div class="text-3xl font-bold text-red-400">78%</div>
+                    <p class="text-gray-500 text-xs mt-2">+5% this month</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Study Pattern -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Weekly Study Pattern</h3>
+                    <canvas id="studyPatternChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Subject Performance -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Subject Performance</h3>
+                    <canvas id="subjectPerformanceChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Learning Progress -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Monthly Progress</h3>
+                    <canvas id="progressChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Time Distribution -->
+                <div class="bg-gray-900 border border-white/10 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4">Learning Time Distribution</h3>
+                    <canvas id="timeDistributionChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Subject Breakdown -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4">Detailed Subject Analytics</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="border-b border-white/10">
+                            <tr>
+                                <th class="pb-3 font-semibold">Subject</th>
+                                <th class="pb-3 font-semibold">Grade</th>
+                                <th class="pb-3 font-semibold">Questions Solved</th>
+                                <th class="pb-3 font-semibold">Mastery Level</th>
+                                <th class="pb-3 font-semibold">Study Time</th>
+                                <th class="pb-3 font-semibold">Weak Areas</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="py-3 font-semibold">Data Structures</td>
+                                <td class="py-3"><span class="text-green-400">A (8.5/10)</span></td>
+                                <td class="py-3">34</td>
+                                <td class="py-3">
+                                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-green-500" style="width: 85%"></div>
+                                    </div>
+                                </td>
+                                <td class="py-3">24.5h</td>
+                                <td class="py-3"><span class="text-yellow-400">Graph algorithms</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="py-3 font-semibold">Database Systems</td>
+                                <td class="py-3"><span class="text-blue-400">B+ (7.8/10)</span></td>
+                                <td class="py-3">28</td>
+                                <td class="py-3">
+                                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500" style="width: 78%"></div>
+                                    </div>
+                                </td>
+                                <td class="py-3">18.2h</td>
+                                <td class="py-3"><span class="text-orange-400">Query optimization</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="py-3 font-semibold">Operating Systems</td>
+                                <td class="py-3"><span class="text-yellow-400">B (7.0/10)</span></td>
+                                <td class="py-3">22</td>
+                                <td class="py-3">
+                                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-yellow-500" style="width: 70%"></div>
+                                    </div>
+                                </td>
+                                <td class="py-3">15.8h</td>
+                                <td class="py-3"><span class="text-red-400">Memory management, Deadlocks</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="py-3 font-semibold">Computer Networks</td>
+                                <td class="py-3"><span class="text-yellow-400">B (6.9/10)</span></td>
+                                <td class="py-3">18</td>
+                                <td class="py-3">
+                                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-yellow-500" style="width: 69%"></div>
+                                    </div>
+                                </td>
+                                <td class="py-3">12.5h</td>
+                                <td class="py-3"><span class="text-red-400">Routing protocols</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="py-3 font-semibold">Web Development</td>
+                                <td class="py-3"><span class="text-green-400">A- (8.2/10)</span></td>
+                                <td class="py-3">31</td>
+                                <td class="py-3">
+                                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-green-500" style="width: 82%"></div>
+                                    </div>
+                                </td>
+                                <td class="py-3">22h</td>
+                                <td class="py-3"><span class="text-yellow-400">DevOps, Deployment</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Knowledge Gaps -->
+                <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4 text-red-400">📍 Identified Knowledge Gaps</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-red-900/10 rounded">
+                            <p class="font-semibold mb-1">Graph Algorithms</p>
+                            <p class="text-gray-400 text-sm">45% mastery • 12 weak problems identified</p>
+                            <button class="mt-2 text-sm text-red-400 hover:text-red-300">View Resources →</button>
+                        </div>
+                        <div class="p-3 bg-red-900/10 rounded">
+                            <p class="font-semibold mb-1">Query Optimization</p>
+                            <p class="text-gray-400 text-sm">52% mastery • Practice more indexing concepts</p>
+                            <button class="mt-2 text-sm text-red-400 hover:text-red-300">Book Tutoring Session →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Recommendations -->
+                <div class="bg-green-900/20 border border-green-500/30 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-4 text-green-400">💡 Personalized Recommendations</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-green-900/10 rounded">
+                            <p class="font-semibold mb-1">Optimal Learning Time</p>
+                            <p class="text-gray-400 text-sm">Your performance peaks on weekends. Schedule difficult topics then.</p>
+                        </div>
+                        <div class="p-3 bg-green-900/10 rounded">
+                            <p class="font-semibold mb-1">Suggested Study Group</p>
+                            <p class="text-gray-400 text-sm">Join "DSA Mastery" club - peers excel in your weak areas</p>
+                            <button class="mt-2 text-sm text-green-400 hover:text-green-300">View Club →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Goals -->
+            <div class="bg-gray-900 border border-white/10 rounded-lg p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4">Your Learning Goals</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="font-semibold">Master Graph Algorithms (By Mar 25)</p>
+                            <span class="text-cyan-400">45%</span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-500" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="font-semibold">Complete All PYQs for Semester (By Apr 10)</p>
+                            <span class="text-purple-400">72%</span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-500" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="font-semibold">Achieve 8.0+ GPA (Ongoing)</p>
+                            <span class="text-green-400">68%</span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-green-500" style="width: 68%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+

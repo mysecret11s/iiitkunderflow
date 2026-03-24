@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { overflow-x: hidden; }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="login" class="min-h-screen flex items-center justify-center p-6 relative">
+    <div class="fixed top-[-10%] right-[-10%] w-[42%] h-[42%] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" aria-hidden="true"></div>
+    <div class="fixed bottom-[-12%] left-[-8%] w-[38%] h-[38%] bg-purple-500/10 blur-[100px] rounded-full pointer-events-none" aria-hidden="true"></div>
+    <div class="glass w-full max-w-sm p-10 rounded-[2.5rem] relative z-10">
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl font-bold tracking-tighter italic mb-2">WELCOME <span class="text-cyan-400 italic">BACK</span></h1>
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">Access the engine</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <input name="email" type="email" placeholder="Email" autocomplete="email" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-cyan-400 text-sm">
+            <input name="password" type="password" placeholder="Password" autocomplete="current-password" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-cyan-400 text-sm">
+            
+            <div class="flex justify-end px-1">
+                <a href="forgot-password.html" class="text-[10px] text-gray-500 hover:text-white uppercase font-bold">Forgot?</a>
+            </div>
+
+            <p id="loginError" class="text-xs text-red-400 font-bold"></p>
+
+            <button type="submit" class="w-full bg-cyan-500 text-black font-black py-4 rounded-2xl uppercase tracking-widest text-xs hover:scale-[1.02] transition">
+                Authenticate
+            </button>
+        </form>
+
+        <p class="text-center mt-10 text-[10px] text-gray-500 uppercase font-bold">
+            New here? <a href="signup.html" class="text-white hover:text-cyan-400 transition underline underline-offset-4 ml-1">Register</a>
+        </p>
+    </div>
+
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+

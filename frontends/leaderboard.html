@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - IIITK OVERFLOW</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .rank-badge { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; }
+        .rank-1 { background: linear-gradient(135deg, #ffd700, #ffed4e); color: #333; }
+        .rank-2 { background: linear-gradient(135deg, #c0c0c0, #e8e8e8); color: #333; }
+        .rank-3 { background: linear-gradient(135deg, #cd7f32, #e8a87a); color: #fff; }
+        .achievement-icon { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 32px; }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="leaderboard">
+    <main class="pb-20 px-6 md:px-16">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-5xl font-bold mb-2">Campus Leaderboard</h1>
+                <p class="text-gray-400">Ranked by upvotes received on answers &amp; replies to questions</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-4 mb-8 border-b border-white/10">
+                <button id="tab-students" class="px-6 py-3 tab-active cursor-pointer">Students</button>
+                <button id="tab-teachers" class="px-6 py-3 text-gray-400 hover:text-white cursor-pointer">Teachers / Faculty</button>
+                <button id="tab-achievements" class="px-6 py-3 text-gray-400 hover:text-white cursor-pointer">Achievements</button>
+            </div>
+
+            <!-- Students Tab -->
+            <div id="content-students">
+                <div class="space-y-4">
+                    <div id="top3Cards-students" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"></div>
+                    <div class="bg-gray-900 rounded-lg border border-white/10 overflow-hidden">
+                        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                            <h3 class="font-bold text-lg">Student Rankings</h3>
+                            <span class="text-xs text-gray-500 uppercase tracking-widest">Scored by answer upvotes</span>
+                        </div>
+                        <div id="leaderboardList-students" class="divide-y divide-white/5"></div>
+                    </div>
+                    <div id="myRank-students" class="bg-cyan-900/20 border border-cyan-500/40 rounded-lg p-6 mt-8 hidden">
+                        <h3 class="font-bold text-lg mb-4">Your Rank (Students)</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div id="myRankNum-students" class="text-3xl font-bold text-cyan-400">#—</div>
+                                <div class="text-gray-400 text-sm">Your Rank</div>
+                            </div>
+                            <div>
+                                <div id="myRankPts-students" class="text-3xl font-bold text-cyan-400">0</div>
+                                <div class="text-gray-400 text-sm">Answer Upvotes</div>
+                            </div>
+                            <div>
+                                <div id="myRankName-students" class="text-xl font-bold text-white">—</div>
+                                <div class="text-gray-400 text-sm">Your Name</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teachers Tab -->
+            <div id="content-teachers" class="hidden">
+                <div class="space-y-4">
+                    <div id="top3Cards-teachers" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"></div>
+                    <div class="bg-gray-900 rounded-lg border border-white/10 overflow-hidden">
+                        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                            <h3 class="font-bold text-lg">Teacher / Faculty Rankings</h3>
+                            <span class="text-xs text-gray-500 uppercase tracking-widest">Scored by answer upvotes</span>
+                        </div>
+                        <div id="leaderboardList-teachers" class="divide-y divide-white/5"></div>
+                    </div>
+                    <div id="myRank-teachers" class="bg-purple-900/20 border border-purple-500/40 rounded-lg p-6 mt-8 hidden">
+                        <h3 class="font-bold text-lg mb-4">Your Rank (Faculty)</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div id="myRankNum-teachers" class="text-3xl font-bold text-purple-400">#—</div>
+                                <div class="text-gray-400 text-sm">Your Rank</div>
+                            </div>
+                            <div>
+                                <div id="myRankPts-teachers" class="text-3xl font-bold text-purple-400">0</div>
+                                <div class="text-gray-400 text-sm">Answer Upvotes</div>
+                            </div>
+                            <div>
+                                <div id="myRankName-teachers" class="text-xl font-bold text-white">—</div>
+                                <div class="text-gray-400 text-sm">Your Name</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div id="content-achievements" class="hidden">
+                <h2 class="text-2xl font-bold mb-6">Achievements &amp; Badges</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-blue-900/50 mx-auto mb-3">🎯</div>
+                        <h4 class="font-bold">Answer Master</h4>
+                        <p class="text-gray-500 text-sm mt-2">50 Answers Given</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-yellow-900/50 mx-auto mb-3">⭐</div>
+                        <h4 class="font-bold">Helpful Soul</h4>
+                        <p class="text-gray-500 text-sm mt-2">10 Answer Upvotes</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-orange-900/50 mx-auto mb-3">🔥</div>
+                        <h4 class="font-bold">Rising Star</h4>
+                        <p class="text-gray-500 text-sm mt-2">50 Answer Upvotes</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-red-900/50 mx-auto mb-3">🏆</div>
+                        <h4 class="font-bold">Legend</h4>
+                        <p class="text-gray-500 text-sm mt-2">100 Answer Upvotes</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-purple-900/50 mx-auto mb-3">👥</div>
+                        <h4 class="font-bold">Community Champion</h4>
+                        <p class="text-gray-500 text-sm mt-2">Club Leader Badge</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-indigo-900/50 mx-auto mb-3">📚</div>
+                        <h4 class="font-bold">Resource Hunter</h4>
+                        <p class="text-gray-500 text-sm mt-2">50 Resources Shared</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-green-900/50 mx-auto mb-3">💬</div>
+                        <h4 class="font-bold">Discussion Starter</h4>
+                        <p class="text-gray-500 text-sm mt-2">20 Posts Created</p>
+                    </div>
+                    <div class="bg-gray-900 border border-white/10 rounded-lg p-6 text-center hover:border-cyan-500 transition">
+                        <div class="achievement-icon bg-pink-900/50 mx-auto mb-3">🎓</div>
+                        <h4 class="font-bold">Top Resolver</h4>
+                        <p class="text-gray-500 text-sm mt-2">200 Answer Upvotes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Points System Info -->
+            <div class="mt-12 bg-gray-900 rounded-lg border border-white/10 p-6">
+                <h3 class="font-bold text-lg mb-4">How the Ranking Works</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-cyan-400 mb-3">Score Calculation</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li>✓ Each upvote on your answer/comment = <strong class="text-white">+1 point</strong></li>
+                            <li>✓ Applies to replies on both posts and doubts</li>
+                            <li>✓ Leaderboard is separate for Students and Teachers</li>
+                            <li>✓ Scores refresh when the page loads</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-purple-400 mb-3">Upvoting Answers</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li>✓ Open any question/post</li>
+                            <li>✓ Click the 👍 button on an answer you found helpful</li>
+                            <li>✓ One upvote per answer per user</li>
+                            <li>✓ You cannot upvote your own answers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+

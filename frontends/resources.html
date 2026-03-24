@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="resources">
+
+    <main class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+            <div>
+                <h1 class="text-6xl font-black italic tracking-tighter uppercase">Vault<span class="text-cyan-400">_01</span></h1>
+                <p class="text-gray-500 text-xs uppercase tracking-[0.3em] mt-2">Verified Academic Repository</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+                <input id="resourceSearch" type="text" placeholder="Search Materials (e.g. DBMS Notes)..." class="bg-white/5 border border-white/10 px-6 py-4 rounded-2xl outline-none focus:border-cyan-500 transition w-full md:w-80 text-sm">
+                <select id="resourceFilter" class="bg-white/5 border border -white/10 px-5 py-4 rounded-2xl outline-none focus:border-cyan-500 transition text-sm">
+                    <option value="all" class="bg-black">All</option>
+                    <option value="notes" class="bg-black">Notes</option>
+                    <option value="pyqs" class="bg-black">PYQs</option>
+                    <option value="lab manuals" class="bg-black">Lab Manuals</option>
+                    <option value="phd research" class="bg-black">PhD Research</option>
+                </select>
+                <a href="resources-upload.html" class="inline-block bg-white text-black px-8 py-4 font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition whitespace-nowrap text-center">
+                    Upload Material
+                </a>
+            </div>
+        </div>
+
+        <div class="flex gap-3 mb-10 overflow-x-auto pb-2 no-scrollbar">
+            <button class="px-5 py-2 rounded-full bg-cyan-500 text-black text-[10px] font-bold uppercase">All</button>
+            <button class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase hover:border-white/40">PYQs</button>
+            <button class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase hover:border-white/40">Lab Manuals</button>
+            <button class="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase hover:border-white/40">PhD Research</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="resourceGrid"></div>
+    </main>
+
+    <div id="uploadModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[200] hidden flex items-center justify-center p-6">
+        <div class="glass-card w-full max-w-xl p-10 rounded-[3rem]">
+            <div class="flex justify-between items-start mb-8">
+                <h2 class="text-3xl font-bold tracking-tighter italic">SUBMIT<br><span class="text-cyan-400 uppercase">Resource</span></h2>
+                <button onclick="document.getElementById('uploadModal').classList.add('hidden')" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+            </div>
+            
+            <form class="space-y-6">
+                <div class="border-2 border-dashed border-white/10 rounded-3xl p-10 text-center hover:border-cyan-500/50 transition group cursor-pointer">
+                    <p class="text-xs text-gray-500 font-bold uppercase tracking-widest group-hover:text-white transition">Drop File or Click to Browse</p>
+                    <input type="file" class="hidden">
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Subject Category</label>
+                    <select class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-cyan-500 appearance-none">
+                        <option class="bg-black">CSE - Artificial Intelligence</option>
+                        <option class="bg-black">ECE - Digital Signal Processing</option>
+                        <option class="bg-black">Mechanical - Thermodynamics</option>
+                    </select>
+                </div>
+
+                <div class="bg-cyan-500/10 border border-cyan-500/20 p-4 rounded-2xl flex gap-4 items-start">
+                    <span class="text-cyan-400 text-lg">ℹ️</span>
+                    <p class="text-[10px] text-cyan-400/80 leading-relaxed uppercase font-bold tracking-tighter">
+                        Your upload will enter the "Moderation Queue". Faculty will review the content for plagiarism and accuracy before it goes live.
+                    </p>
+                </div>
+
+          <div class="flex gap-4">
+    <button data-role="student" class="bg-cyan-500 text-black px-6 py-2 font-bold">
+        Upload Material
+    </button>
+
+    <button data-role="faculty" class="bg-purple-600 text-white px-6 py-2 font-bold">
+        Verify Pending Files
+    </button>
+</div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+<script src="config.js"></script><script src="app.js"></script></body>
+</html>
+
+
+
+
+
